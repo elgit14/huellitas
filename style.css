@@ -1,0 +1,395 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css");
+
+/* =========================================================
+   1. Variables y configuración global
+   ========================================================= */
+:root {
+  --lila: #a78bfa;
+  --lila-dark: #7c3aed;
+  --lila-light: #f5f3ff;
+  --azul: #3b82f6;
+  --azul-dark: #1e3a8a;
+  --azul-light: #eff6ff;
+  --rosa: #f472b6;
+  --verde-wa: #25d366;
+  --negro: #111827;
+  --gris: #4b5563;
+  --blanco: #ffffff;
+  --borde: #ddd6fe;
+  --sombra: 0 10px 26px rgba(30, 58, 138, 0.15);
+  --radio: 24px;
+  --transicion: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.logo,
+.btn {
+  font-family: "Baloo 2", "Trebuchet MS", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   2. Navegación
+   ========================================================= */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 5%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 14px rgba(30, 58, 138, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  color: var(--lila-dark);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu a:not(.btn) {
+  padding: 4px 2px;
+  border-bottom: 3px solid transparent;
+  font-weight: 700;
+  transition: color var(--transicion), border-color var(--transicion);
+}
+
+.menu a:not(.btn):hover {
+  border-color: var(--lila);
+  color: var(--lila-dark);
+}
+
+.menu-btn {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: var(--azul-dark);
+  font-size: 1.8rem;
+}
+
+/* =========================================================
+   3. Botones y utilidades
+   ========================================================= */
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 999px;
+  color: var(--blanco);
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 10px 24px;
+  transition: transform var(--transicion), box-shadow var(--transicion), background var(--transicion);
+}
+
+.btn:hover {
+  color: var(--blanco);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(30, 58, 138, 0.3);
+}
+
+.btn-lila {
+  background: var(--lila-dark);
+}
+
+.btn-blue {
+  background: var(--azul);
+}
+
+.btn-pink {
+  background: linear-gradient(90deg, var(--rosa), var(--lila-dark));
+}
+
+.btn-white {
+  background: var(--blanco);
+  color: var(--lila-dark);
+}
+
+.btn-ghost {
+  border: 2px solid var(--blanco);
+  background: transparent;
+}
+
+.btn-wa {
+  padding: 12px 26px;
+  background: var(--verde-wa);
+  color: var(--blanco);
+  font-size: 1.05rem;
+}
+
+.btn-white:hover {
+  color: var(--lila-dark);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+/* =========================================================
+   4. Hero
+   ========================================================= */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 30px;
+  overflow: hidden;
+  padding: 80px 5% 110px;
+  color: var(--blanco);
+  background:
+    radial-gradient(circle at 80% 20%, #60a5fa 0, transparent 45%),
+    linear-gradient(135deg, var(--lila-dark), var(--azul) 70%, var(--azul-dark));
+  clip-path: ellipse(120% 100% at 50% 0);
+}
+
+.slogan {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: 700;
+}
+
+.hero h1 {
+  max-width: 760px;
+  margin: 16px 0;
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  line-height: 1.05;
+}
+
+.lead {
+  max-width: 520px;
+  font-size: 1.2rem;
+}
+
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 26px 0;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  list-style: none;
+  font-weight: 700;
+}
+
+.stats b {
+  display: block;
+  font-family: "Baloo 2", sans-serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.hero-img {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.blob {
+  position: absolute;
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 58% 42% 55% 45%;
+  background: rgba(255, 255, 255, 0.22);
+  animation: morph 8s ease-in-out infinite;
+}
+
+.hero-img svg {
+  position: relative;
+  width: min(400px, 90%);
+  filter: drop-shadow(0 18px 24px rgba(17, 24, 39, 0.4));
+  animation: bob 3s ease-in-out infinite;
+}
+
+.tongue {
+  transform-origin: 150px 226px;
+  animation: pant 1s ease-in-out infinite alternate;
+}
+
+.eyes {
+  transform-origin: 150px 142px;
+  animation: blink 4s infinite;
+}
+
+.deco {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  font-size: 2rem;
+  animation: bob 4s ease-in-out infinite;
+}
+
+.d1 { top: 10%; left: 4%; }
+.d2 { top: 75%; left: 38%; animation-delay: 0.6s; }
+.d3 { top: 8%; right: 6%; animation-delay: 1s; }
+.d4 { right: 6%; bottom: 14%; animation-delay: 1.6s; }
+.d5 { top: 48%; left: 46%; animation-delay: 2s; }
+.d6 { top: 22%; left: 40%; animation-delay: 0.3s; }
+
+@keyframes bob {
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+
+@keyframes morph {
+  50% {
+    border-radius: 42% 58% 45% 55%;
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes pant {
+  to { transform: scaleY(1.25); }
+}
+
+@keyframes blink {
+  94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+/* =========================================================
+   5. Secciones, filtros y formularios
+   ========================================================= */
+.section { padding: 70px 5%; text-align: center; }
+.section.alt { background: linear-gradient(180deg, var(--lila-light), var(--azul-light)); }
+.section h2 { color: var(--azul-dark); font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.sub { max-width: 760px; margin: 4px auto 26px; color: var(--gris); }
+.filters, .chips, .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+.filters { gap: 14px; margin-bottom: 26px; }
+.chips { gap: 8px; }
+.chip { border: 2px solid var(--lila); border-radius: 999px; background: var(--blanco); color: var(--lila-dark); font-weight: 700; padding: 6px 18px; transition: background var(--transicion), color var(--transicion), border-color var(--transicion); }
+.chip.active, .chip:hover { border-color: var(--lila-dark); background: var(--lila-dark); color: var(--blanco); }
+input, select, textarea { width: 100%; border: 2px solid var(--borde); border-radius: 14px; background: var(--blanco); padding: 11px 16px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--lila-dark); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12); }
+#search { width: min(260px, 100%); border-radius: 999px; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 640px; margin: auto; text-align: left; }
+.form textarea, .form select[name="mascota"] { grid-column: 1 / -1; }
+.file { grid-column: 1 / -1; padding: 11px 16px; border: 2px dashed var(--lila); border-radius: 14px; background: var(--blanco); font-weight: 700; }
+.file input { margin-top: 6px; padding: 0; border: 0; }
+
+/* =========================================================
+   6. Carrusel, tarjetas y pasos
+   ========================================================= */
+.carousel { display: flex; align-items: center; gap: 10px; }
+.viewport { flex: 1; min-width: 0; overflow: hidden; padding: 14px 4px 26px; }
+.track { display: flex; gap: 20px; transition: transform 0.5s ease; }
+.arrow { flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--lila-dark); color: var(--blanco); font-size: 1.3rem; box-shadow: 0 6px 14px rgba(124, 58, 237, 0.4); transition: background var(--transicion), transform var(--transicion); }
+.arrow:hover { background: var(--azul); transform: scale(1.08); }
+.card { flex: 0 0 calc((100% - 60px) / 4); overflow: hidden; border: 3px solid transparent; border-radius: var(--radio); background: var(--blanco); text-align: left; box-shadow: var(--sombra); transition: transform var(--transicion), border-color var(--transicion); }
+.card:hover { border-color: var(--lila); transform: translateY(-8px) rotate(-0.6deg); }
+.pic { position: relative; display: flex; align-items: center; justify-content: center; height: 200px; overflow: hidden; font-size: 6rem; }
+.pic img { width: 100%; height: 100%; object-fit: cover; }
+.pic::before { position: absolute; bottom: -14px; left: -8px; opacity: 0.18; content: "🐾"; font-size: 4rem; }
+.fav { position: absolute; z-index: 2; top: 10px; right: 10px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--blanco); font-size: 1.1rem; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2); }
+.body { padding: 14px 18px 20px; }
+.card h3 { color: var(--azul-dark); font-size: 1.35rem; }
+.tag { display: inline-block; margin: 8px 0 12px; padding: 3px 12px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 0.85rem; font-weight: 800; }
+.card .btn { width: 100%; background: var(--azul); text-align: center; }
+.card:nth-child(even) .btn { background: var(--lila-dark); }
+.controls { gap: 18px; }
+#counter { color: var(--azul-dark); font-weight: 800; }
+.empty { width: 100%; padding: 40px; font-size: 1.2rem; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 960px; margin: 28px auto 0; }
+.step { padding: 26px 20px; border-top: 6px solid var(--lila); border-radius: var(--radio); background: var(--blanco); box-shadow: 0 8px 22px rgba(30, 58, 138, 0.12); }
+.step:nth-child(even) { border-color: var(--azul); }
+.step span { font-size: 2.6rem; }
+.step h3 { color: var(--azul-dark); }
+
+/* =========================================================
+   7. Modal, notificaciones y pie de página
+   ========================================================= */
+.modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(17, 24, 39, 0.65); }
+.modal[hidden] { display: none; }
+.modal-box { position: relative; width: 100%; max-width: 390px; padding: 30px; border-radius: 26px; background: var(--blanco); text-align: center; animation: pop 0.3s ease; }
+.modal-box .big { font-size: 4.5rem; }
+.modal-box p { margin: 4px 0; }
+.modal-box .btn { margin-top: 16px; }
+.close { position: absolute; top: 12px; right: 16px; border: 0; background: transparent; font-size: 1.3rem; }
+@keyframes pop { from { opacity: 0; transform: scale(0.7); } }
+.toast { position: fixed; bottom: 24px; left: 50%; z-index: 200; padding: 12px 24px; border-radius: 999px; background: var(--negro); color: var(--blanco); font-weight: 700; transform: translate(-50%, 120px); transition: transform 0.4s ease; }
+.toast.show { transform: translate(-50%, 0); }
+footer { padding: 26px; background: var(--azul-dark); color: var(--blanco); text-align: center; }
+
+/* =========================================================
+   8. Responsive y preferencias de movimiento
+   ========================================================= */
+@media (max-width: 1000px) {
+  .card { flex-basis: calc((100% - 20px) / 2); }
+}
+
+@media (max-width: 700px) {
+  .nav { padding-inline: 4%; }
+  .menu-btn { display: block; }
+  .menu { position: absolute; top: 100%; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 10px; padding: 18px 5%; background: var(--blanco); box-shadow: 0 10px 16px rgba(0, 0, 0, 0.1); }
+  .menu.open { display: flex; }
+  .menu a:not(.btn) { padding: 8px 4px; }
+  .hero { grid-template-columns: 1fr; padding: 50px 5% 90px; text-align: center; }
+  .hero-btns, .stats { justify-content: center; }
+  .lead { margin-inline: auto; }
+  .hero-img { order: -1; }
+  .card { flex-basis: 100%; }
+  .form { grid-template-columns: 1fr; }
+  .arrow { width: 38px; height: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

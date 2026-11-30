@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registros | Huellitas en Casa</title>
+  <style>
+    :root { --azul: #2563eb; --fondo: #f5f7fb; --texto: #172033; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px 18px; background: var(--fondo); color: var(--texto); font: 16px Arial, sans-serif; }
+    main { max-width: 1200px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; color: var(--azul); }
+    a, button { border: 0; border-radius: 8px; padding: 10px 14px; background: var(--azul); color: white; text-decoration: none; cursor: pointer; }
+    .panel { overflow-x: auto; background: white; border-radius: 12px; box-shadow: 0 4px 18px #17203318; }
+    table { width: 100%; min-width: 900px; border-collapse: collapse; }
+    th, td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: middle; }
+    th { background: #eff6ff; color: #1d4ed8; }
+    tr:hover td { background: #fafcff; }
+    img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+    .estado { padding: 5px 9px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 13px; }
+    #mensaje { padding: 18px; }
+    .acciones { display: flex; gap: 10px; align-items: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>🐾 Todos los registros</h1><p id="contador">Cargando mascotas...</p></div>
+      <div class="acciones"><button id="actualizar">Actualizar</button><a href="index.html">Volver a la página</a></div>
+    </header>
+    <section class="panel">
+      <p id="mensaje">Cargando registros desde MySQL...</p>
+      <table id="tabla" hidden>
+        <thead><tr><th>ID</th><th>Foto</th><th>Nombre</th><th>Especie</th><th>Edad</th><th>Sexo</th><th>Lugar</th><th>WhatsApp</th><th>Estado</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script>
+    const tabla = document.querySelector('#tabla');
+    const cuerpo = tabla.querySelector('tbody');
+    const mensaje = document.querySelector('#mensaje');
+    const contador = document.querySelector('#contador');
+    const esc = valor => String(valor ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+    async function cargar() {
+      mensaje.hidden = false; mensaje.textContent = 'Cargando registros desde MySQL...'; tabla.hidden = true;
+      try {
+        const respuesta = await fetch(window.HUELLITAS_API_URL || 'api.php', { headers: { Accept: 'application/json' } });
+        const datos = await respuesta.json();
+        if (!respuesta.ok) throw new Error(datos.error || 'No se pudo consultar la API');
+        const mascotas = datos.mascotas || [];
+        contador.textContent = `${mascotas.length} registro${mascotas.length === 1 ? '' : 's'} encontrado${mascotas.length === 1 ? '' : 's'}`;
+        if (!mascotas.length) { mensaje.textContent = 'No hay registros todavía. Publica una mascota desde la página principal.'; return; }
+        cuerpo.innerHTML = mascotas.map(m => `<tr>
+          <td>${esc(m.id)}</td><td>${m.foto ? `<img src="${esc(m.foto)}" alt="Foto de ${esc(m.nombre)}">` : '🐾'}</td>
+          <td><strong>${esc(m.nombre)}</strong></td><td>${esc(m.especie)}</td><td>${esc(m.edad)}</td><td>${esc(m.sexo)}</td>
+          <td>${esc(m.lugar)}</td><td><a href="https://wa.me/${esc(m.whatsapp)}" target="_blank" rel="noopener">+${esc(m.whatsapp)}</a></td>
+          <td><span class="estado">En adopción</span></td></tr>`).join('');
+        mensaje.hidden = true; tabla.hidden = false;
+      } catch (error) { mensaje.textContent = 'Error: ' + error.message; contador.textContent = 'No se pudieron cargar los registros'; }
+    }
+    document.querySelector('#actualizar').addEventListener('click', cargar);
+    cargar();
+  </script>
+</body>
+</html>
